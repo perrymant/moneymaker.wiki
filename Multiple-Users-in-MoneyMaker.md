@@ -48,6 +48,8 @@ There are generally two locking approaches: `optimistic` and `pessimistic`. Opti
 will be infrequent conflicts between concurrent transactions, that is, they won't often try to read and change the
 same data at the same time. In optimistic locking, the objective is to give concurrent transactions a lot of freedom to process simultaneously, but to detect and prevent collisions. Two transactions can access
 the same data simultaneously. However, to prevent collisions, a check is made to detect any changes made to the data since the data was last read.
-- `Pessimistic locking` assumes that transactions will frequently collide. In pessimistic locking, a transaction that reads the data locks it. Another transaction cannot change the data until the first transaction commits the read.
-- `Optimistic locking` works best for applications where concurrent transactions do not conflict. Pessimistic locking works best where concurrent transactions do conflict.
 [(information from Oracle.com)](https://blogs.oracle.com/enterprisetechtips/locking-and-concurrency-in-java-persistence-20)
+
+`Pessimistic concurrency control` – This implies that the service locks the resource so that a client cannot updated it. While the resource is locked, no other client can modify it.
+`Optimistic concurrency control` – This implies that a client first obtains a token for the update operation. Once the token is received, it allows the client to perform the update. However, the changes will only apply if the token is still valid.
+[information from 4psa.com](https://blog.4psa.com/rest-best-practices-managing-concurrent-updates/)
