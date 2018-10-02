@@ -43,7 +43,7 @@
 1. be rollbacked at the end of the transaction (i.e. none of the modifications are persisted in the DB) 
 
 ## Locking and Concurrency 
-`Locking` is a technique for handling database transaction concurrency. When two or more database transactions concurrently access the same data, locking is used to ensure that only one transaction at a time can change the data.
+`Locking` is a technique for handling database transaction concurrency (`concurrency`: the ability to work with the data on more than one queue at the same time.). When two or more database transactions concurrently access the same data, locking is used to ensure that only one transaction at a time can change the data.
 There are generally two locking approaches: `optimistic` and `pessimistic`. Optimistic locking assumes that there
 will be infrequent conflicts between concurrent transactions, that is, they won't often try to read and change the
 same data at the same time. In optimistic locking, the objective is to give concurrent transactions a lot of freedom to process simultaneously, but to detect and prevent collisions. Two transactions can access
