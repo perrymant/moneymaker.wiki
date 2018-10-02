@@ -7,7 +7,7 @@
 - All user's accounts shall be stored in the same file.
 - The file shall use a JSON format
 - The format of the JSON file shall be as follows:
-
+<pre>
 {
   "accounts": [
     {
@@ -27,5 +27,5 @@
     ...
   ]
 }
-
+</pre>
 - the login system shall need a verification stage.
