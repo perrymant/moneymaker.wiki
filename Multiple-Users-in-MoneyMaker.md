@@ -52,4 +52,4 @@ the same data simultaneously. However, to prevent collisions, a check is made to
 
 `Pessimistic concurrency control` – This implies that the service locks the resource so that a client cannot updated it. While the resource is locked, no other client can modify it.
 `Optimistic concurrency control` – This implies that a client first obtains a token for the update operation. Once the token is received, it allows the client to perform the update. However, the changes will only apply if the token is still valid.
-[information from 4psa.com](https://blog.4psa.com/rest-best-practices-managing-concurrent-updates/)
+[(information from 4psa.com)](https://blog.4psa.com/rest-best-practices-managing-concurrent-updates/)
