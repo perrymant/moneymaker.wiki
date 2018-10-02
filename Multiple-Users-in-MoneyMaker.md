@@ -3,6 +3,8 @@
 ## Scenario:
 - Let's imagine there are 2 users, Alice and Bob.
 - They shall each have their own account.
+- When an account is generated, each user shall register using a username and password.
+- The application shall generate an Id, which will increment from 1, and be of `long` data type.
 - To log into an account they shall need a username and password (login system).
 - All user's accounts shall be stored in the same file named "accounts". This is to be considered the persistent database.
 
@@ -13,6 +15,7 @@
 {
   "accounts": [
     {
+      "id": 1,
       "username": "Alice",
       "password": "Password1",
       "transactions": [
