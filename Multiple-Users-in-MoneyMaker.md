@@ -30,7 +30,7 @@
 </pre>
 - Multiple users should be able to make use of the system at the same time. 
 - Further consideration is needed for simultaneous transactions. For example, if Alice makes a transaction to Bob, and Bob makes a transaction to Alice at the same time then this needs to be carefully handled.
-- All modifications of persistent objects performed within the boundary of the transaction will either [SO article](https://stackoverflow.com/questions/34832758/how-to-handle-transactions-with-concurrency-access-in-spring):
+- All modifications of persistent objects performed within the boundary of the transaction will either [(link to SO article)](https://stackoverflow.com/questions/34832758/how-to-handle-transactions-with-concurrency-access-in-spring):
 1. be commited at the end of the transaction (i.e. all modification are persisted in the DB)
 1. be rollbacked at the end of the transaction (i.e. none of the modifications are persisted in the DB) 
 - The login system shall need a verification stage.
