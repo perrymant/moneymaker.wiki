@@ -1,17 +1,17 @@
 # Definition of "Done" 
 
-## A Task from the sprint is to be considered "done" when:
-1. Test(s) have been written that capture the desired behaviour, as conveyed in the sprint task itself or from the product/engineering design documents.
-1. Production code has been written using the Red/Green/Refactor TDD cycle.
-1. Production code is left in a refactored state.
-1. The branch is pushed.
-1. The Continuous Integration build(s) passes.
-1. A Pull Request made.
-1. The Pull Request is approved.
-1. The branch is merged to Master
-1. Merge conflicts are resolved if applicable.
-1. Ensure that the Master passes the build
-1. The old branch is deleted.
+## A coding task from the sprint is to be considered "done" when:
+- A PR is made.
+- The PR is approved.
+- Merged to master.
+- Master passes the build.
+- Old branch deleted.
+- The build passes on master after the work has been merged.
+
+## A non-coding task from the sprint is considered "done" when:
+- the work is added to either: a wiki, a slack comment, a markdown document in the repo.
+- a message is made to say that the work is done, and explains where it is available.
+- the reviewer agrees that the work is complete.
 
 ---
 ## Discussion on the topic in literature:
