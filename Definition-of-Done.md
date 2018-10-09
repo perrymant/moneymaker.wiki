@@ -6,7 +6,6 @@
 - Merged to master.
 - Master passes the build.
 - Old branch deleted.
-- The build passes on master after the work has been merged.
 
 ## A non-coding task from the sprint is considered "done" when:
 - the work is added to either: a wiki, a slack comment, a markdown document in the repo.
