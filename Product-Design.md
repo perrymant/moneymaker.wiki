@@ -1,62 +1,103 @@
 # Product design
 
-Please see the accompanying [Engineering Design](engineering-design.md) & [Api specification design](API-design.md).
+### The basic outline of the Moneymaker app is that a user can:
+- make a `transaction`
+- generate a `report` to view transactions
 
-The budget calculator should have a way of adding transactions to an account.
+Please see the accompanying [Engineering Design](Engineering-Eesign.md).
 
-The following requests should be implemented:
-
-| Request              | CLI command                                            |
-|:---------------------|:-------------------------------------------------------|
-| Account transaction: | `moneymaker transaction <amount> <description> <date>` |
-| Check balance:       | `moneymaker report`                                    |
-| Help                 | `moneymaker help`                                      |
+The budget calculator should have a way of reporting and adding transactions to an account.
 
 Notes:
 - The amount can be positive and negative.
 - A description **must** be included and surrounded by quotation marks.
-- the date **must** be given in the format `YYYY-MM-DD`.
-- If no arguments, or erroneous arguments are given to `moneymaker` then the application will display:
+- the date **must** be given in the ISO 8601 format.
+- If no arguments, or erroneous arguments are given to `moneymaker` then the application will return an errror message in the body as well as the status code.
+- Moneymaker is able to take credit and debit transactions, and then display these as a report.
+- To add credit you must add a description.
+- If no date is provided then the current date will be used.
 
->Error: Invalid argument:
-`moneymaker help`
->for more info.
+# API specification design
 
+Please see the accompanying [Product Design](product-design.md) & [Engineering Design](engineering-design.md).
+Personal notes about REST API design [here](https://github.com/perrymant/learning-notes/blob/master/17-rest-api-design.md)
 
-The `help` documentation:
+## Overview
 ```
-moneymaker help
-NAME:
-    moneymaker -- a budget calculator.
-SYNOPSIS:
-    moneymaker [transaction] [<amount>]["<description>"][<date>]
-    moneymaker [report]
-    moneymaker [help]
-DESCRIPTION:
-    moneymaker is able to take credit and debit transactions,
-    and then display these as a report.
-OPTIONS:
-    transaction [<amount>]["<description>"][<date>]
-        To add credit you must add a description.
-        If no dateTime is provided then the current date will be used.
-    report
-        The report command will print out all transactions in a table.
-    help
-        This documentation.
-EXAMPLES:
-    moneymaker transaction 125 "Got paid" 2018-01-01
-    moneymaker transaction 125 "Got paid" 2018-01-01
-    moneymaker transaction -72 "Paid bill"
-    moneymaker report
+               +-------+
+               |       |
+               |       |         +---+
+               |  APP  |  local  |   |\
+               |       +--------->   +-+
+               |       <---------+     |
+ ╔═══╗   HTTP  |       |         |     |
+ ║  ║ -------->       |         +-----+
+ ╚═══╝ <-------+       |     moneymaker.json
+/═com═\        |       |
+               +-------+
+```
 
-    *** Output ***
-        ╔════════════╤══════════════════╤════════╤═════════╤═════════════╗
-        ║ Time       │ Transaction Type │ Amount │ Balance │ Description ║
-        ╠════════════╪══════════════════╪════════╪═════════╪═════════════╣
-        ║ 2018-01-02 │ DEBIT            │ £0.72  │ £1.78   │ Paid bill   ║
-        ╟────────────┼──────────────────┼────────┼─────────┼─────────────╢
-        ║ 2018-01-01 │ CREDIT           │ £1.25  │ £2.50   │ Got paid    ║
-        ╟────────────┼──────────────────┼────────┼─────────┼─────────────╢
-        ║ 2018-01-01 │ CREDIT           │ £1.25  │ £1.25   │ Got paid    ║
-        ╚════════════╧══════════════════╧════════╧═════════╧═════════════╝
+## 1. report
+The `report` request obtains a report of their account.
+
+#### Request
+| Method | URL         |
+|--------|-------------|
+| GET    | api/report  |
+
+#### Response
+- 200: a `report statement` will be sent:
+```json
+{
+  "report": [
+    {
+      "date": "2018-11-28T17:34:45Z",
+      "amount": 1234,
+      "balance": 12345678,
+      "description": "blah"
+    }
+  ]
+}
+```
+
+- 500:  "Something went wrong. Please try again later.":
+```json
+{
+    "message" : "Something went wrong. Please try again later."
+}
+```
+
+## 2. transaction
+A `transaction` request is sent to append a new transaction to an account.
+
+#### Request
+| Method | URL             |
+|--------|-----------------|
+| POST   | api/transaction |
+
+#### Response
+
+- 200: A `transaction statement` will be sent:
+```json
+{
+  "transaction": {
+    "date": "2018-11-28T17:34:45Z",
+    "amount": 1234,
+    "description": "blah"
+  }
+}
+```
+
+- 400:  "The request contains bad syntax or cannot be completed.":
+```json
+{
+    "data" : { "Error" : "The request contains bad syntax or cannot be completed." }
+}
+```
+
+- 500:  "Something went wrong. Please try again later.":
+```json
+{
+    "message" : "Something went wrong. Please try again later."
+}
 ```
