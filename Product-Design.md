@@ -1,6 +1,6 @@
 # Product design
 
-Please see the accompanying [Engineering Design](engineering-design.md).
+Please see the accompanying [Engineering Design](engineering-design.md) & [Api specification design](API-design.md).
 
 The budget calculator should have a way of adding transactions to an account.
 
@@ -13,13 +13,13 @@ The following requests should be implemented:
 | Help                 | `moneymaker help`                                      |
 
 Notes:
-- The amount can be positive and negative. 
+- The amount can be positive and negative.
 - A description **must** be included and surrounded by quotation marks.
 - the date **must** be given in the format `YYYY-MM-DD`.
 - If no arguments, or erroneous arguments are given to `moneymaker` then the application will display:
 
->Error: Invalid argument: 
-`moneymaker help` 
+>Error: Invalid argument:
+`moneymaker help`
 >for more info.
 
 

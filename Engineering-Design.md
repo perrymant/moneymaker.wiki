@@ -1,6 +1,6 @@
 # Engineering design
 
-Please see the accompanying [Product Design](product-design.md).
+Please see the accompanying [Product Design](product-design.md) & [Api specification design](API-design.md).
 
 This document seeks to convey how the commands flow through the code, and will highlight the public methods available.
 Additionally, the details of external resources will also be given.
@@ -28,8 +28,8 @@ The `report` command will display all historic transactions formatted in a table
 ![Moneymaker CD1 UML](report-diagram.jpg "Moneymaker CD1 UML")
 
 ## The file format of the stored transactions
-The JSON files are sored in the user’s home directory at the following locations: 
-- For MacOS and Linux: `~/.moneymaker.json` 
+The JSON files are sored in the user’s home directory at the following locations:
+- For MacOS and Linux: `~/.moneymaker.json`
 - For Windows: `C:\Users\Home\.moneymaker.json`
 
 #### An example of a stored account will follow this structure:
