@@ -49,7 +49,7 @@ The JSON file is sored in the user’s home directory at the following locations
 |        |     |  ReportService         |
 |        |     |  - fetch Transactions  |     +-------+\
 |        |     |  - Calculate balance   |     |       | \
-|        |     |  - data mapping        |     |       |  \
+|        |     |  - data mapping: RR    |     |       |  \
 +--------+     +----------^-------------+     |       +--+
                           |                   |          |
                           |                   |          |
@@ -81,3 +81,44 @@ The JSON file is sored in the user’s home directory at the following locations
               |      - if excepn: `status code 500`  |
               +--------------------------------------+
 ```
+
+## Task Breakdown:
+
+1. JSON file with seed data of a report (data the same as with the DefaultTransactionMaker data).
+
+1. Read the JSON file via a CLI command, replace Report to now read from this file.
+
+
+# Create GET endpoint ("report") to read the JSON file.
+
+1. Main CLI to Spring App.
+1. Add a ReportController that always returns a hard-coded String. Test this.
+1. Get this ReportController to read from the JSON file.
+
+# Add a ReportService that calculates the balance.
+
+1. Make Account hold list of Transactions instead of ReportLines. (no balance here.). Create a ReportRepository that reads the JSON file, into an Account object.
+
+1. Create a new ReportResponse POJO
+Field: A list of ReportLines
+looks like:
+```JSON
+{
+  "transactions": [
+    {
+      "description": "...",
+      "date": "...",
+      "amount": "...",
+      "transactionType": "...",
+      "balance": "...",
+    },
+    "..."
+  ]
+}
+```
+
+1. Create a Mapper class that turns Account into ReportResponse.
+
+1. Create a ReportService that takes the Account obj and turns it into a ReportResponse (data mapping). Return the ReportResponse mapped data.
+
+Clean up CLI code
