@@ -29,8 +29,6 @@ The JSON file is sored in the user’s home directory at the following locations
       "description": "...",
       "date": "...",
       "amount": "...",
-      "transactionType": "...",
-      "balance": "...",
     },
     "..."
   ]
